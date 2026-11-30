@@ -1,0 +1,22 @@
+name: "Second work flow"
+on: push
+jobs:
+  build-react-app:
+   runs-on: ubuntu-latest
+   steps:
+     - name: checkout to code
+       uses: actions/checkout@v4
+     - name: setup node js 
+       uses: actions/setup-node@v4
+       with:
+          node-version: 20
+     - name: install dependencies
+       run : npm ci
+     - name : check Eslint issue
+       run  : npm run lint 
+     - name: run test cases
+       run : npm run test
+     - name : create build
+       run  : npm run build       
+       
+
